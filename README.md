@@ -1,16 +1,36 @@
-Ripple 🌊
+<div align="center">
 
-Satellite-Based Lake Monitoring & ML-Assisted Encroachment Detection
+# Ripple 🌊
 
-Ripple is a geospatial intelligence platform designed to monitor lakes using satellite imagery, detect changes in water bodies, and identify potential land-use changes through machine learning.
+**Satellite-Based Lake Monitoring & ML-Assisted Encroachment Detection**
 
-Focused initially on Karnataka, India, Ripple combines satellite-based water monitoring, geospatial analysis, machine learning, and interactive dashboards to help citizens and authorities understand changes affecting lakes.
+![Next.js](https://img.shields.io/badge/Next.js-frontend-000000?logo=nextdotjs&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
+![PostGIS](https://img.shields.io/badge/PostgreSQL%20%2B%20PostGIS-database-4169E1?logo=postgresql&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Random%20Forest-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![Sentinel-2](https://img.shields.io/badge/Satellite-Sentinel--2-2E8B57)
 
-«Our mission: Make lake monitoring more accessible, systematic, and data-driven through satellite technology and machine learning.»
+*Our mission: make lake monitoring more accessible, systematic, and data-driven through satellite technology and machine learning.*
+
+[The Problem](#-the-problem) •
+[Our Solution](#-our-solution) •
+[How It Works](#️-how-it-works) •
+[Machine Learning](#-machine-learning) •
+[Key Features](#️-key-features) •
+[Tech Stack](#️-technology-stack) •
+[Architecture](#️-system-architecture) •
+[Getting Started](#-getting-started) •
+[Responsible Use](#-responsible-use)
+
+</div>
 
 ---
 
-🌍 The Problem
+## Overview
+
+Ripple is a geospatial intelligence platform designed to monitor lakes using satellite imagery, detect changes in water bodies, and identify potential land-use changes through machine learning. Focused initially on Karnataka, India, it combines satellite-based water monitoring, geospatial analysis, machine learning, and interactive dashboards to help citizens and authorities understand changes affecting lakes.
+
+## 🌍 The Problem
 
 Lakes are essential for water security, biodiversity, and environmental sustainability. However, they face increasing challenges:
 
@@ -20,13 +40,9 @@ Lakes are essential for water security, biodiversity, and environmental sustaina
 - Limited continuous monitoring.
 - Time-consuming manual inspection and reporting.
 
-Traditional monitoring methods can make it difficult to identify and investigate changes across multiple lakes.
+Traditional monitoring methods make it difficult to identify and investigate changes across multiple lakes. Ripple aims to address these challenges through satellite observations and automated geospatial analysis.
 
-Ripple aims to address these challenges through satellite observations and automated geospatial analysis.
-
----
-
-💡 Our Solution
+## 💡 Our Solution
 
 Ripple provides a centralized platform to:
 
@@ -39,10 +55,9 @@ Ripple provides a centralized platform to:
 - Allow citizens to submit environmental reports.
 - Help officers review detections and make informed decisions.
 
----
+## ⚙️ How It Works
 
-⚙️ How It Works
-
+```mermaid
 flowchart TD
     A[Sentinel-2 Satellite Imagery] --> B[Satellite Data Processing]
     B --> C[Spectral Index Calculation]
@@ -53,56 +68,30 @@ flowchart TD
     G --> H[Potential Encroachment Candidates]
     H --> I[Officer Verification]
     I --> J[Ripple Dashboard and Reports]
+```
 
-1. Satellite Data Collection
+1. **Satellite Data Collection** — Sentinel-2 multispectral imagery provides historical and recent observations of lakes.
+2. **Geospatial Analysis** — spectral indices distinguish water, vegetation, built-up surfaces, and bare soil.
+3. **Water Change Detection** — historical and recent water boundaries are compared to calculate historical water extent, recent water extent, gross water loss, gross water gain, persistent water, and net water-area change.
+4. **Machine Learning** — a Random Forest classification pipeline uses satellite spectral information and derived indices to classify land-cover changes.
+5. **Potential Encroachment Identification** — areas showing historical water loss and suspicious land-use changes are highlighted as candidates for further investigation.
+6. **Visualization and Reporting** — results are presented through interactive maps, monitoring dashboards, and downloadable reports.
 
-Ripple uses Sentinel-2 multispectral satellite imagery to obtain historical and recent observations of lakes.
+## 🧠 Machine Learning
 
-2. Geospatial Analysis
+Machine learning is a core component of Ripple. The platform uses a **Random Forest classifier** as its initial land-use classification model.
 
-Spectral indices help distinguish water, vegetation, built-up surfaces, and bare soil.
+### Spectral Features
 
-3. Water Change Detection
+| Feature | Purpose |
+|---|---|
+| MNDWI | Water surface identification |
+| NDVI | Vegetation identification |
+| NDBI | Built-up surface screening |
+| BSI | Bare-soil identification |
+| Sentinel-2 bands | Spectral classification features |
 
-Historical and recent water boundaries are compared to calculate:
-
-- Historical water extent.
-- Recent water extent.
-- Gross water loss.
-- Gross water gain.
-- Persistent water.
-- Net water-area change.
-
-4. Machine Learning
-
-A Random Forest classification pipeline uses satellite spectral information and derived indices to classify land-cover changes.
-
-5. Potential Encroachment Identification
-
-Areas showing historical water loss and suspicious land-use changes are highlighted as potential encroachment candidates for further investigation.
-
-6. Visualization and Reporting
-
-Results are presented through interactive maps, monitoring dashboards, and downloadable reports.
-
----
-
-🧠 Machine Learning
-
-Machine learning is an important component of Ripple.
-
-The platform uses a Random Forest classifier as its initial land-use classification model.
-
-Spectral Features
-
-Feature| Purpose
-MNDWI| Water surface identification
-NDVI| Vegetation identification
-NDBI| Built-up surface screening
-BSI| Bare-soil identification
-Sentinel-2 bands| Spectral classification features
-
-Classification Categories
+### Classification Categories
 
 - Water
 - Built-up / Impervious surface
@@ -110,7 +99,7 @@ Classification Categories
 - Bare soil
 - Other / Uncertain
 
-Candidate Detection Workflow
+### Candidate Detection Workflow
 
 1. Identify areas that were historically classified as water.
 2. Detect areas where water is absent in a later observation.
@@ -119,118 +108,87 @@ Candidate Detection Workflow
 5. Generate candidate polygons with supporting evidence and confidence information.
 6. Present candidates for officer review.
 
-Important: Machine learning predictions are preliminary indicators, not legal proof of encroachment. NDBI alone cannot establish construction or illegal occupation. Human verification and official records are necessary.
+> **Important:** Machine learning predictions are preliminary indicators, not legal proof of encroachment. NDBI alone cannot establish construction or illegal occupation. Human verification and official records are necessary. The platform distinguishes between an implemented ML pipeline and a model that has been trained and validated using real labeled data.
 
-The platform distinguishes between an implemented ML pipeline and a model that has been trained and validated using real labeled data.
+## 🗺️ Key Features
 
----
+**Lake Monitoring Dashboard**
+- Overview of registered lakes
+- Monitoring and analysis status
+- Water-area change summaries
+- Recent monitoring activity
 
-🗺️ Key Features
+**Lake Directory**
+- Multi-lake management
+- Search and filtering
+- District and location information
+- Individual lake monitoring pages
 
-Lake Monitoring Dashboard
+**Satellite Comparison**
+- Historical and recent observations
+- Water extent visualization
+- Water-loss and water-gain polygons
+- Persistent-water analysis
+- Satellite observation metadata
 
-- Overview of registered lakes.
-- Monitoring and analysis status.
-- Water-area change summaries.
-- Recent monitoring activity.
+**ML-Assisted Encroachment Detection**
+- Land-use classification
+- Candidate change identification
+- Confidence and supporting indicators
+- Candidate area and geospatial location
 
-Lake Directory
+**Citizen Reporting**
+- Submit environmental reports
+- Select a lake
+- Add location information
+- Upload supporting photographs
+- Track report status
 
-- Multi-lake management.
-- Search and filtering.
-- District and location information.
-- Individual lake monitoring pages.
+**Officer Portal**
+- Review potential encroachment candidates
+- Examine satellite evidence
+- Review citizen reports
+- Record decisions and observations
+- Request field verification
 
-Satellite Comparison
+**PDF Reports**
+- Lake information
+- Satellite observation details
+- Water-area measurements
+- Geospatial findings
+- Candidate detection summaries
+- Methodology and limitations
 
-- Historical and recent observations.
-- Water extent visualization.
-- Water-loss and water-gain polygons.
-- Persistent-water analysis.
-- Satellite observation metadata.
+## 🛠️ Technology Stack
 
-ML-Assisted Encroachment Detection
-
-- Land-use classification.
-- Candidate change identification.
-- Confidence and supporting indicators.
-- Candidate area and geospatial location.
-
-Citizen Reporting
-
-- Submit environmental reports.
-- Select a lake.
-- Add location information.
-- Upload supporting photographs.
-- Track report status.
-
-Officer Portal
-
-- Review potential encroachment candidates.
-- Examine satellite evidence.
-- Review citizen reports.
-- Record decisions and observations.
-- Request field verification.
-
-PDF Reports
-
-- Lake information.
-- Satellite observation details.
-- Water-area measurements.
-- Geospatial findings.
-- Candidate detection summaries.
-- Methodology and limitations.
-
----
-
-🛠️ Technology Stack
-
-Frontend
-
-- Next.js
-- React
-- TypeScript
+**Frontend**
+- Next.js, React, TypeScript
 - Tailwind CSS
-- Leaflet / React Leaflet
-- Recharts
+- Leaflet / React Leaflet (interactive maps)
+- Recharts (charts)
 
-Backend
+**Backend**
+- Python, FastAPI
+- SQLAlchemy, Pydantic
 
-- Python
-- FastAPI
-- SQLAlchemy
-- Pydantic
+**Database**
+- PostgreSQL + PostGIS
 
-Database
-
-- PostgreSQL
-- PostGIS
-
-Geospatial Processing
-
+**Geospatial Processing**
 - Sentinel-2
-- Rasterio
-- GeoPandas
-- Shapely
-- NumPy
+- Rasterio, GeoPandas, Shapely, NumPy
 
-Machine Learning
+**Machine Learning**
+- Scikit-learn, Random Forest
+- Model training, evaluation, serialization, and inference
 
-- Scikit-learn
-- Random Forest
-- Model training and evaluation
-- Model serialization and inference
-
-Development and Deployment
-
-- Docker
-- Docker Compose
+**Development and Deployment**
+- Docker, Docker Compose
 - Git and GitHub
 
----
+## 🏗️ System Architecture
 
-🏗️ System Architecture
-
+```mermaid
 flowchart TB
     subgraph Client["Frontend"]
         UI[Next.js Application]
@@ -270,125 +228,106 @@ flowchart TB
     GEO --> CHANGE
     CHANGE --> ML
     ML --> DB
+```
 
----
+## 🚀 Getting Started
 
-🚀 Getting Started
-
-Prerequisites
-
-Install the following:
+### Prerequisites
 
 - Git
 - Docker Desktop
 - Docker Compose
 - A terminal such as PowerShell
 
-1. Clone the Repository
+### 1. Clone the repository
 
+```bash
 git clone https://github.com/Shibanhafiz/Ripple.git
 cd Ripple
+```
 
-2. Configure Environment Variables
+### 2. Configure environment variables
 
+```bash
 cp .env.example .env
+```
 
-On Windows PowerShell, you can also use:
+On Windows PowerShell:
 
+```powershell
 Copy-Item .env.example .env
+```
 
-Configure the required environment variables in ".env".
+Configure the required environment variables in `.env`. Do not commit real credentials, secret keys, or passwords.
 
-Do not commit real credentials, secret keys, or passwords.
+### 3. Start the application
 
-3. Start the Application
-
+```bash
 docker compose up --build -d
+```
 
-4. Run Database Migrations
+### 4. Run database migrations
 
+```bash
 docker compose exec backend alembic upgrade head
+```
 
-5. Seed Demonstration Data
+### 5. Seed demonstration data
 
+```bash
 docker compose exec backend python /database/seeds/seed.py
+```
 
-6. Access Ripple
+### 6. Access Ripple
 
-After the containers start successfully:
+Once the containers start successfully:
 
-- Frontend: http://localhost:3010
-- Backend API: http://localhost:8010
-- API Documentation: http://localhost:8010/docs
-- PostgreSQL: localhost:5433
+| Service | URL |
+|---|---|
+| Frontend | `http://localhost:3010` |
+| Backend API | `http://localhost:8010` |
+| API Documentation | `http://localhost:8010/docs` |
+| PostgreSQL | `localhost:5433` |
 
-Check container status:
+### Useful commands
 
-docker compose ps
+```bash
+docker compose ps          # check container status
+docker compose logs -f     # view application logs
+docker compose down        # stop the application
+```
 
-View application logs:
+To stop containers without deleting persistent database volumes, do not use the `-v` option.
 
-docker compose logs -f
+## 🧪 Machine Learning Methodology
 
-Stop the application:
+Ripple uses a configurable machine learning pipeline, with Random Forest as the initial classifier. The pipeline supports:
 
-docker compose down
+- Feature preprocessing
+- Labeled training samples
+- Model training
+- Model serialization
+- Prediction and inference
+- Model version tracking
+- Evaluation using precision, recall, F1-score, and confusion matrices
 
-To stop containers without deleting persistent database volumes, do not use the "-v" option.
+Real-world model performance depends on the availability and quality of labeled satellite training data. **Demonstration data must not be interpreted as verified environmental observations.**
 
----
-
-🧪 Machine Learning Methodology
-
-Ripple uses a configurable machine learning pipeline.
-
-The initial classifier is based on Random Forest.
-
-The pipeline supports:
-
-- Feature preprocessing.
-- Labeled training samples.
-- Model training.
-- Model serialization.
-- Prediction and inference.
-- Model version tracking.
-- Evaluation using precision, recall, F1-score, and confusion matrices.
-
-Real-world model performance depends on the availability and quality of labeled satellite training data.
-
-Demonstration data must not be interpreted as verified environmental observations.
-
----
-
-🛰️ Data and Scientific Considerations
+## 🛰️ Data and Scientific Considerations
 
 Ripple uses Sentinel-2 observations for multispectral water and land monitoring.
 
-Important Resolution Limitation
+**Resolution limitation:** Sentinel-2 Band 11 (SWIR1) has a native spatial resolution of 20 metres. Since MNDWI uses SWIR1, its effective multispectral resolution is 20 metres, even if the resulting raster is resampled to a 10-metre grid — resampling does not create additional spatial information.
 
-Sentinel-2 Band 11 (SWIR1) has a native spatial resolution of 20 metres.
+**Observation dates:** satellite comparison dates must represent actual satellite acquisition dates, not database creation timestamps.
 
-Since MNDWI uses SWIR1, its effective multispectral resolution is 20 metres, even if the resulting raster is resampled to a 10-metre grid.
+**Water change interpretation:** water loss does not automatically indicate encroachment. Seasonal variation, rainfall, drought, image quality, and other environmental factors can affect water extent.
 
-Resampling does not create additional spatial information.
+**Boundary accuracy:** official lake boundaries should be distinguished from approximate citizen-submitted locations — a citizen pin-drop circle is not an official statutory lake buffer.
 
-Observation Dates
+## 🔐 Responsible Use
 
-Satellite comparison dates must represent actual satellite acquisition dates, not database creation timestamps.
-
-Water Change Interpretation
-
-Water loss does not automatically indicate encroachment. Seasonal variation, rainfall, drought, image quality, and other environmental factors can affect water extent.
-
-Boundary Accuracy
-
-Official lake boundaries should be distinguished from approximate citizen-submitted locations. A citizen pin-drop circle is not an official statutory lake buffer.
-
----
-
-🔐 Responsible Use
-
-Ripple is designed as an environmental monitoring and decision-support platform.
+Ripple is designed as an environmental monitoring and decision-support platform, not a source of legal determinations:
 
 - Automated classifications are not legal determinations.
 - Potential encroachment candidates require human investigation.
@@ -396,9 +335,7 @@ Ripple is designed as an environmental monitoring and decision-support platform.
 - Official boundaries and records should be used for legal verification.
 - Model predictions should retain their supporting data and provenance.
 
----
-
-🎯 Project Goals
+## 🎯 Project Goals
 
 - Improve lake monitoring through satellite technology.
 - Make water-area changes easier to identify.
@@ -406,9 +343,7 @@ Ripple is designed as an environmental monitoring and decision-support platform.
 - Connect citizen reporting with officer review.
 - Provide a scalable foundation for monitoring lakes across Karnataka.
 
----
-
-🔮 Future Improvements
+## 🔮 Future Improvements
 
 - Expand monitoring to more lakes and districts.
 - Integrate additional satellite data sources.
@@ -419,19 +354,21 @@ Ripple is designed as an environmental monitoring and decision-support platform.
 - Introduce feedback-based model improvement.
 - Support additional environmental monitoring indicators.
 
----
-
-👥 Contributors
+## 👥 Contributors
 
 Developed as a collaborative project focused on geospatial technology, machine learning, and environmental monitoring.
 
-Repository: "Shibanhafiz/Ripple" (https://github.com/Shibanhafiz/Ripple)
+**Repository:** [Shibanhafiz/Ripple](https://github.com/Shibanhafiz/Ripple)
 
----
+## 📄 License
 
-📄 License
+No license has been chosen yet. Choose and add an appropriate open-source license before distributing the project.
 
-Choose and add an appropriate open-source license before distributing the project.
+## Limitations of this README
+
+- No API endpoint list, request/response schemas, or data model (ER diagram) are included — the source material didn't document specific routes or the backend's actual SQLAlchemy models, so these weren't guessed.
+- No test/CI instructions are included, since none were documented in the source material.
+- All architecture and workflow diagrams reflect the platform's *designed* structure as described; they weren't verified against the actual source code (which wasn't available at generation time).
 
 ---
 
