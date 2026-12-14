@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --bg: #f6f8f7; --surface: #ffffff; --border: #e3e9e5; --ink: #1c2b23; --muted: #607268; }
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; background: var(--bg); color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn-primary { background: #246c49; color: #fff; }
+.btn-primary:hover { background: #1e563c; }
+.btn-ghost { background: #fff; color: #246c49; border: 1px solid var(--border); }
+.btn-ghost:hover { background: #eef7f1; }
+.input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; outline: none; }
+.input:focus { border-color: #2f855a; box-shadow: 0 0 0 3px rgba(47,133,90,.12); }
+.label { display:block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.badge { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge-green { background:#d9ede0; color:#1e563c; }
+.badge-gray { background:#eef1ef; color:#607268; }
+.badge-amber { background:#fbf0d8; color:#8a6508; }
+.badge-red { background:#fbe0e0; color:#9b2c2c; }
+.leaflet-container { height: 100%; width: 100%; z-index: 0; }

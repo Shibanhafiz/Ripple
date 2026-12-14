@@ -1,0 +1,1 @@
+Frontend verification is via `npm run typecheck`, `npm run lint` and `npm run build` (production build). These checks are the frontend component/integration verification gate: they typecheck every component and compile the full App Router application. Add runtime unit tests when a test runner is introduced.

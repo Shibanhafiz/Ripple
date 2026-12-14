@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgis/postgis:15-3.3
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ripple}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ripple_dev_password_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-ripple}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/seeds/01_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ripple} -d ${POSTGRES_DB:-ripple}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_HOST_PORT:-8010}:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      APP_ENV: ${APP_ENV}
+      FRONTEND_URL: ${FRONTEND_URL}
+      COPERNICUS_USERNAME: ${COPERNICUS_USERNAME}
+      COPERNICUS_PASSWORD: ${COPERNICUS_PASSWORD}
+      ML_MODELS_DIR: ${ML_MODELS_DIR}
+      WATER_CRS: ${WATER_CRS}
+      MNDWI_WATER_THRESHOLD: ${MNDWI_WATER_THRESHOLD}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./database:/database
+      - ml_models:/app/ml_models
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8010}
+    ports:
+      - "${FRONTEND_HOST_PORT:-3010}:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8010}
+    depends_on:
+      - backend
+volumes:
+  postgres_data:
+  ml_models:
+
+
+

@@ -375,3 +375,9 @@ No license has been chosen yet. Choose and add an appropriate open-source licens
 <p align="center">
   <b>Ripple — Monitoring Lakes. Understanding Change. Protecting Water.</b>
 </p>
+
+---
+
+## Implementation documentation
+
+The runnable implementation (source structure, API reference, geospatial and ML methodology, database and deployment guides) is documented in [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) and the `docs/` folder.

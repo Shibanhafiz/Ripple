@@ -1,0 +1,1 @@
+Synthetic example training data for software testing only. Not real satellite observations or verified encroachment labels. Replace with labeled data collected and approved by domain experts before operational training. See docs/ML_METHODOLOGY.md.
